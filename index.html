@@ -61,6 +61,90 @@
             position: relative;
         }
 
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-heart {
+            font-size: 80px;
+            animation: heartbeatLoading 1.5s infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes heartbeatLoading {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.3);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.3);
+            }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInOut 2s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #f5576c);
+            border-radius: 10px;
+            animation: loading 2s ease-in-out;
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
         /* ===== ANIMASI BARU: Floating Hearts Background ===== */
         .floating-hearts {
             position: fixed;
@@ -208,7 +292,6 @@
             cursor: pointer;
             transition: transform 0.6s;
             animation: shake 2s infinite;
-            /* PERBAIKAN: Tambahkan touch-action */
             touch-action: manipulation;
         }
 
@@ -252,7 +335,6 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* PERBAIKAN: Tambahkan pointer-events */
             pointer-events: auto;
         }
 
@@ -260,7 +342,6 @@
             font-size: 120px;
             animation: heartbeat 1s infinite;
             filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
-            /* PERBAIKAN: Non-interaktif agar tidak menghalangi klik */
             pointer-events: none;
         }
 
@@ -292,7 +373,6 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             font-weight: 800;
             letter-spacing: 0.5px;
-            /* PERBAIKAN: Non-interaktif */
             pointer-events: none;
         }
 
@@ -313,7 +393,6 @@
             background: rgba(255, 255, 255, 0.2);
             padding: 10px 20px;
             border-radius: 20px;
-            /* PERBAIKAN: Non-interaktif */
             pointer-events: none;
         }
 
@@ -341,7 +420,6 @@
             overflow-y: auto;
             z-index: 1000;
             animation: explode 0.8s forwards;
-            /* PERBAIKAN: Untuk smooth scrolling di mobile */
             -webkit-overflow-scrolling: touch;
         }
 
@@ -375,7 +453,6 @@
             letter-spacing: -1px;
         }
 
-        /* ===== ANIMASI BARU: Jello ===== */
         @keyframes jello {
             0%, 100% {
                 transform: skewX(0deg) skewY(0deg);
@@ -472,7 +549,6 @@
             animation: wobble 0.5s;
         }
 
-        /* ===== ANIMASI BARU: Wobble ===== */
         @keyframes wobble {
             0%, 100% {
                 transform: scale(1.1) rotate(5deg);
@@ -537,7 +613,6 @@
             animation: colorChange 3s infinite;
         }
 
-        /* ===== ANIMASI BARU: Color Change ===== */
         @keyframes colorChange {
             0%, 100% {
                 color: #ff1744;
@@ -559,7 +634,6 @@
             animation: slideIn 0.8s ease-out;
         }
 
-        /* ===== ANIMASI BARU: Slide In ===== */
         @keyframes slideIn {
             0% {
                 transform: translateY(100px);
@@ -581,7 +655,6 @@
             letter-spacing: -0.5px;
         }
 
-        /* ===== ANIMASI BARU: Rubber Band ===== */
         @keyframes rubberBand {
             0%, 100% {
                 transform: scale(1);
@@ -634,7 +707,6 @@
             }
         }
 
-        /* ===== ANIMASI BARU: Border Pulse ===== */
         @keyframes borderPulse {
             0%, 100% {
                 border-color: #ff1744;
@@ -681,7 +753,6 @@
             }
         }
 
-        /* ===== ANIMASI BARU: Confetti ===== */
         .confetti {
             position: fixed;
             width: 10px;
@@ -725,7 +796,6 @@
             letter-spacing: -0.3px;
         }
 
-        /* ===== ANIMASI BARU: Hue Rotate ===== */
         @keyframes hueRotate {
             0%, 100% {
                 filter: hue-rotate(0deg);
@@ -783,7 +853,6 @@
             letter-spacing: -0.3px;
         }
 
-        /* ===== ANIMASI BARU: Tada ===== */
         @keyframes tada {
             0%, 100% {
                 transform: scale(1) rotate(0deg);
@@ -818,7 +887,6 @@
             }
         }
 
-        /* ===== ANIMASI BARU: Swing ===== */
         @keyframes swing {
             0%, 100% {
                 transform: rotate(0deg);
@@ -837,7 +905,6 @@
             }
         }
 
-        /* ===== ANIMASI BARU: Flying Cupid ===== */
         .flying-cupid {
             position: fixed;
             font-size: 50px;
@@ -857,7 +924,7 @@
             }
         }
 
-        /* Responsive Design untuk HP dan Tablet */
+        /* Responsive Design */
         @media (max-width: 768px) {
             .title {
                 font-size: 1.5em;
@@ -981,9 +1048,16 @@
             .flying-cupid {
                 font-size: 30px;
             }
+
+            .loading-heart {
+                font-size: 60px;
+            }
+
+            .loading-text {
+                font-size: 18px;
+            }
         }
 
-        /* Optimasi untuk HP kecil */
         @media (max-width: 480px) {
             .title {
                 font-size: 1.3em;
@@ -1029,7 +1103,6 @@
             }
         }
 
-        /* Optimasi untuk Desktop besar */
         @media (min-width: 1200px) {
             .surprise-content {
                 max-width: 1100px;
@@ -1046,7 +1119,6 @@
             }
         }
 
-        /* Optimasi untuk Tablet landscape */
         @media (min-width: 769px) and (max-width: 1024px) {
             .photo-gallery {
                 grid-template-columns: repeat(2, 1fr);
@@ -1074,6 +1146,15 @@
 </head>
 
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">💝</div>
+        <div class="loading-text">Mempersiapkan Surprise untuk Shafa...</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
     <!-- Floating Hearts Background -->
     <div class="floating-hearts" id="floatingHearts"></div>
 
@@ -1294,6 +1375,7 @@
         const overlay = document.getElementById('overlay');
         const countdownEl = document.getElementById('countdown');
         const floatingHeartsContainer = document.getElementById('floatingHearts');
+        const loadingScreen = document.getElementById('loadingScreen');
 
         // Emoji iPhone Style
         const emojis = ['❤️', '💕', '💖', '💗', '💝', '💘', '💓', '💞', '💙', '💜', '💚', '🧡', '💛', '🤍', '🤎',
@@ -1305,7 +1387,14 @@
 
         let clickCount = 0;
 
-        // ===== ANIMASI BARU: Floating Hearts Background =====
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== ANIMASI: Floating Hearts Background =====
         function createFloatingHearts() {
             const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💘'];
             for (let i = 0; i < 15; i++) {
@@ -1321,7 +1410,7 @@
             }
         }
 
-        // ===== ANIMASI BARU: Glitter Effect =====
+        // ===== ANIMASI: Glitter Effect =====
         function createGlitter() {
             const glitter = document.createElement('div');
             glitter.className = 'glitter';
@@ -1339,7 +1428,7 @@
         // Start floating hearts
         createFloatingHearts();
 
-        // PERBAIKAN: Fungsi untuk handle klik box
+        // Fungsi untuk handle klik box
         function handleBoxClick() {
             clickCount++;
 
@@ -1359,7 +1448,7 @@
             }
         }
 
-        // PERBAIKAN: Event listener untuk desktop dan mobile
+        // Event listener untuk desktop dan mobile
         valentineBox.addEventListener('click', handleBoxClick);
         valentineBox.addEventListener('touchend', function(e) {
             e.preventDefault();
@@ -1434,7 +1523,6 @@
             }
         }
 
-        // ===== ANIMASI BARU: Confetti =====
         function createConfetti() {
             const colors = ['#ff0080', '#ff8c00', '#40e0d0', '#ff1493', '#00ff00', '#ffff00', '#f093fb', '#f5576c'];
             
@@ -1466,15 +1554,31 @@
             }, 50);
         }
 
+        // ===== PERBAIKAN: Fungsi Close Box dengan Reset ke Halaman Awal =====
         function closeBox() {
+            // Tutup overlay dan konten surprise
             overlay.classList.remove('active');
             surpriseContent.classList.remove('active');
 
+            // Hapus semua efek animasi
             document.querySelectorAll('.emoji-rain').forEach(emoji => emoji.remove());
             document.querySelectorAll('.firework').forEach(fw => fw.remove());
             document.querySelectorAll('.confetti').forEach(conf => conf.remove());
 
+            // Reset clickCount
             clickCount = 0;
+
+            // Reset countdown text
+            countdownEl.innerHTML = 'Klik box di bawah untuk mulai petualangan cinta! 💕';
+
+            // Scroll ke atas halaman dengan smooth
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            // Reset animasi box
+            valentineBox.style.animation = 'shake 2s infinite';
         }
 
         overlay.addEventListener('click', closeBox);
@@ -1501,7 +1605,7 @@
             });
         }
 
-        // PERBAIKAN: Touch support yang lebih baik
+        // Touch support yang lebih baik
         let touchStartTime = 0;
         let touchMoved = false;
 
@@ -1518,13 +1622,12 @@
         valentineBox.addEventListener('touchend', function (e) {
             this.style.transform = 'scale(1)';
             
-            // Hanya trigger jika tidak ada gerakan dan sentuhan cepat
             if (!touchMoved && (Date.now() - touchStartTime) < 500) {
                 e.preventDefault();
             }
         }, { passive: false });
 
-        // PERBAIKAN: Prevent double-tap zoom yang lebih baik
+        // Prevent double-tap zoom
         let lastTouchEnd = 0;
         document.addEventListener('touchend', function (e) {
             const now = Date.now();
